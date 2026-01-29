@@ -1,0 +1,38 @@
+schema: 1
+story: '1.4'
+story_title: 'Notification Integration'
+gate: PASS
+status_reason: 'Solid Windows Toast notification implementation via PowerShell, graceful error handling, comprehensive configuration support'
+reviewer: 'Quinn (Test Architect)'
+updated: '2026-01-22T23:36:00-05:00'
+
+top_issues: []
+waiver: { active: false }
+
+quality_score: 92
+expires: '2026-02-05T23:36:00-05:00'
+
+evidence:
+  tests_reviewed: 5
+  risks_identified: 0
+  trace:
+    ac_covered: [1, 2, 3]
+    ac_gaps: []
+
+nfr_validation:
+  security:
+    status: PASS
+    notes: 'PowerShell escapes user input properly, notifications visible only to current user'
+  performance:
+    status: PASS
+    notes: 'Notifications do not block main flow, failures logged but do not crash app'
+  reliability:
+    status: PASS
+    notes: 'Cross-platform check prevents errors on non-Windows, graceful degradation if PowerShell fails'
+  maintainability:
+    status: PASS
+    notes: 'Clean interface abstraction makes testing easy, PowerShell script well-documented' recommendations:
+  immediate: []
+  future:
+    - action: 'Consider using native .NET toast notification library (Microsoft.Toolkit.Uwp.Notifications) instead of PowerShell for better performance'
+      refs: ['src/MajiangCheckin.Infrastructure/Notifications/WindowsNotificationService.cs']
